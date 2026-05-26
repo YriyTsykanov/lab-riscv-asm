@@ -14,10 +14,10 @@ int sum_array(int arr[N][M], int rows, int cols) {
 
 int main() {
     int arr[N][M] = {
-        {1, 2, 3, 4},
-        {5, 6, 7, 8},
-        {9, 10, 11, 12},
-        {13, 14, 15, 16}
+        {1, 1, 1, 1},
+        {1, 1, 1, 1},
+        {1, 1, 1, 1},
+        {1, 1, 1, 1}
     };
 
     int result = sum_array(arr, N, M);

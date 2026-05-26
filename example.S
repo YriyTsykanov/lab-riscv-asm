@@ -1,9 +1,12 @@
 .data
 array:
-    .word 1, 2, 3, 4
-    .word 5, 6, 7, 8
-    .word 9, 10, 11, 12
-    .word 13, 14, 15, 16
+    .word 1, 1, 1, 1
+    .word 1, 1, 1, 1
+    .word 1, 1, 1, 1
+    .word 1, 1, 1, 1
+
+result:
+    .word 0
 
 msg:
     .asciiz "Sum = "
@@ -18,14 +21,15 @@ main:
 
     jal ra, sum_array
 
-    mv t0, a0
+    la t0, result
+    lw t1, 0(t0)
 
     li a0, 4
     la a1, msg
     ecall
 
     li a0, 1
-    mv a1, t0
+    mv a1, t1
     ecall
 
     li a0, 11
@@ -63,5 +67,7 @@ next_row:
     j outer_loop
 
 finish:
+    la t6, result
+    sw t0, 0(t6)
     mv a0, t0
     jr ra
